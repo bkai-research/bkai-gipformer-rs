@@ -1,0 +1,14 @@
+[workspace]
+resolver = "3"
+members = ["core", "candle", "ort", "capi"]
+default-members = ["candle"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "CC-BY-NC-4.0"
+repository = "https://github.com/bkai-research/bkai-gipformer-rs"
+
+[profile.release]
+lto = "thin"
+debug = "line-tables-only"

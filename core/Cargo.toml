@@ -1,0 +1,12 @@
+[package]
+name = "gipformer-core"
+description = "Audio features, tokens and beam search shared by the runtimes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow = "1"
+hound = "3.5"
+realfft = "3"

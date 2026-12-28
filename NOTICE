@@ -1,0 +1,15 @@
+bkai-gipformer-rs: runtimes for a Vietnamese speech recognition model.
+Copyright (c) 2026 anbinh93, NDNM1408 and sangdv
+
+The code in this repository is under CC BY-NC 4.0 (see LICENSE).
+The model weights are published separately, also under CC BY-NC 4.0.
+
+The model architecture and base weights are GipFormer 1.5 by G-Group AI Lab
+(https://huggingface.co/g-group-ai-lab/gipformer1.5-68M-rnnt, CC BY-NC 4.0).
+This is not an official G-Group release.
+
+Optional voice activity detection uses the Silero VAD model (MIT), not included:
+https://github.com/snakers4/silero-vad
+
+The Zipformer implementation in Rust follows the reference one in icefall
+(Apache License 2.0): https://github.com/k2-fsa/icefall

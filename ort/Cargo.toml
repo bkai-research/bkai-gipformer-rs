@@ -1,0 +1,13 @@
+[package]
+name = "gipformer-ort"
+description = "Vietnamese speech recognition with ONNX Runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow = "1"
+gipformer-core = { path = "../core" }
+# Loads ONNX Runtime 1.28.2 at run time: 1.31 and 1.32 took twice the RAM and were slower on an M1 Mac.
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "ndarray", "load-dynamic", "api-28"] }

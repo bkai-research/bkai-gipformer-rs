@@ -1,0 +1,29 @@
+[package]
+name = "gipformer-candle"
+description = "Vietnamese speech recognition with Candle: CPU, NVIDIA GPU, Qualcomm NPU and HTTP server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+accelerate = ["candle-core/accelerate"]
+metal = ["candle-core/metal"]
+cuda = ["candle-core/cuda", "dep:half"]
+npu = ["server", "dep:gipdec", "dep:ort", "ort/api-24", "ort/ndarray"]
+server = ["dep:axum", "dep:http-body-util", "dep:serde_json", "dep:tokio"]
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", optional = true, default-features = false, features = ["http1", "json", "tokio"] }
+candle-core = "0.11.1"
+gipdec = { path = "../capi", optional = true }
+gipformer-core = { path = "../core" }
+half = { version = "2", optional = true }
+http-body-util = { version = "0.1", optional = true }
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "load-dynamic"], optional = true }
+serde_json = { version = "1", optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "signal", "time", "macros"], optional = true }
+
+[dev-dependencies]
+hound = "3.5"

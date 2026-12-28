@@ -1,0 +1,16 @@
+[package]
+name = "gipdec"
+description = "Transducer beam search behind a C interface"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+anyhow = "1"
+gipformer-core = { path = "../core" }
+# API 24: onnxruntime-qnn 2.3.0 ships with ONNX Runtime 1.24.2.
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "ndarray", "load-dynamic", "api-24"] }
