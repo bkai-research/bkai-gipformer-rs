@@ -37,7 +37,7 @@ impl Tokens {
             .map(|&t| self.list.get(t as usize).map(String::as_str))
             .collect::<Option<_>>()
             .context("tokens.txt has fewer tokens than the model")?;
-        Ok(text.replace('▁', " ").trim().to_string())
+        Ok(text.replace('▁', " ").trim().to_lowercase())
     }
 }
 
@@ -189,6 +189,15 @@ fn step(
 #[test]
 fn log_add_matches_ln() {
     assert!((log_add(0.5f32.ln(), 0.25f32.ln()) - 0.75f32.ln()).abs() < 1e-6);
+}
+
+#[test]
+fn text_is_lower_case_with_vietnamese_marks() {
+    let tokens = Tokens {
+        list: ["▁ĐƯỜNG", "▁NG", "UYỄN", "▁HUỆ"].map(String::from).to_vec(),
+        unk: None,
+    };
+    assert_eq!(tokens.text(&[0, 1, 2, 3]).unwrap(), "đường nguyễn huệ");
 }
 
 /// Frames asked per call must not change the result, and must match exhaustive search over all paths.

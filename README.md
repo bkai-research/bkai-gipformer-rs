@@ -13,7 +13,7 @@ Runs a 70M-parameter Vietnamese Zipformer transducer on CPU, NVIDIA GPU and Qual
 - **Long audio** is cut at quiet points with context on both sides. The encoder outputs are joined and decoded once, so no text has to be merged.
 - **Voice activity detection** (optional, NPU server) skips silence in long recordings.
 
-Input: 16 kHz WAV. Output: upper-case text without punctuation.
+Input: 16 kHz WAV. Output: lower-case text without punctuation.
 
 ## Speed
 
