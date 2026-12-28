@@ -33,22 +33,22 @@ One 6-second utterance, beam 4:
 
 WER (%), lower is better. All models were run on the same audio and scored with the same text normalization. The lowest value in each row is in bold, the second lowest is underlined and in italics; "-" means not evaluated.
 
-| Test set | Utterances | **bkai-gipformer (Ours), 70M** | hynt 150M | hynt 30M | Eliana 2.0 | VietNote 78M | Moonshine base | ChunkFormer large |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| VIVOS † | 760 | <ins>*3.61*</ins> | 3.90 | 4.52 | 4.00 | 5.57 | 5.69 | **3.24** |
-| Common Voice 17 † | 1,274 | <ins>*4.79*</ins> | 5.70 | **4.15** | 4.83 | 7.83 | 8.83 | 5.99 |
-| ViMD † | 2,026 | **6.53** | 7.45 | 7.22 | <ins>*6.90*</ins> | 8.36 | 9.10 | 10.80 |
-| GigaSpeech 2 (vi) † | 4,422 | **5.98** | 7.18 | 7.37 | <ins>*6.59*</ins> | 9.61 | 8.32 | 9.69 |
-| FLEURS (vi) | 857 | **4.97** | 5.27 | 6.15 | <ins>*5.06*</ins> | 5.72 | 6.84 | 8.23 |
-| G-Group Tech | 508 | <ins>*26.46*</ins> | 27.38 | 29.84 | 29.27 | **26.36** | 32.54 | 34.33 |
-| G-Group Education | 495 | **22.12** | <ins>*24.19*</ins> | 26.12 | 25.28 | 26.12 | 30.23 | 31.41 |
-| G-Group Public administration | 515 | **15.72** | 18.44 | <ins>*17.86*</ins> | 18.44 | 26.05 | 27.27 | 28.74 |
-| G-Group Finance | 529 | **22.33** | <ins>*24.96*</ins> | 25.73 | 25.78 | 26.63 | 29.43 | 32.25 |
-| Zalo AI Challenge (public test) | 5,036 | <ins>*9.99*</ins> | 11.72 | 15.07 | 16.39 | **3.53** \* | 22.73 | 17.15 |
-| VLSP2020 Test 1 | 7,500 | 13.00 | 13.59 | **11.63** | <ins>*12.71*</ins> | - | 14.85 | 14.16 |
-| VLSP2023 Public † | 2,111 | 10.74 | **6.59** | <ins>*10.38*</ins> | 12.21 | 16.34 | 16.74 | 14.48 |
-| VLSP2025 Public † | 2,344 | 10.60 | **6.84** | <ins>*7.81*</ins> | 11.56 | 16.98 | 16.39 | 14.65 |
-| **Average, 10 sets outside VLSP** |  | **12.25** | <ins>*13.62*</ins> | 14.40 | 14.25 | 14.58 | 18.10 | 18.18 |
+| Test set | Utterances | **bkai-gipformer (Ours), 70M** | GipFormer 1.5 | hynt 150M | hynt 30M | Eliana 2.0 | VietNote 78M | Moonshine base | ChunkFormer large |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| VIVOS † | 760 | <ins>*3.61*</ins> | 4.26 | 3.90 | 4.52 | 4.00 | 5.57 | 5.69 | **3.24** |
+| Common Voice 17 † | 1,274 | <ins>*4.79*</ins> | 6.30 | 5.70 | **4.15** | 4.83 | 7.83 | 8.83 | 5.99 |
+| ViMD † | 2,026 | **6.53** | 7.04 | 7.45 | 7.22 | <ins>*6.90*</ins> | 8.36 | 9.10 | 10.80 |
+| GigaSpeech 2 (vi) † | 4,422 | **5.98** | <ins>*6.34*</ins> | 7.18 | 7.37 | 6.59 | 9.61 | 8.32 | 9.69 |
+| FLEURS (vi) | 857 | **4.97** | 5.76 | 5.27 | 6.15 | <ins>*5.06*</ins> | 5.72 | 6.84 | 8.23 |
+| G-Group Tech | 508 | <ins>*26.46*</ins> | 27.36 | 27.38 | 29.84 | 29.27 | **26.36** | 32.54 | 34.33 |
+| G-Group Education | 495 | **22.12** | <ins>*23.40*</ins> | 24.19 | 26.12 | 25.28 | 26.12 | 30.23 | 31.41 |
+| G-Group Public administration | 515 | <ins>*15.72*</ins> | **14.80** | 18.44 | 17.86 | 18.44 | 26.05 | 27.27 | 28.74 |
+| G-Group Finance | 529 | <ins>*22.33*</ins> | **22.26** | 24.96 | 25.73 | 25.78 | 26.63 | 29.43 | 32.25 |
+| Zalo AI Challenge (public test) | 5,036 | <ins>*9.99*</ins> | 12.69 | 11.72 | 15.07 | 16.39 | **3.53** \* | 22.73 | 17.15 |
+| VLSP2020 Test 1 | 7,500 | 13.00 | 13.50 | 13.59 | **11.63** | <ins>*12.71*</ins> | - | 14.85 | 14.16 |
+| VLSP2023 Public † | 2,111 | 10.74 | 12.47 | **6.59** | <ins>*10.38*</ins> | 12.21 | 16.34 | 16.74 | 14.48 |
+| VLSP2025 Public † | 2,344 | 10.60 | 11.65 | **6.84** | <ins>*7.81*</ins> | 11.56 | 16.98 | 16.39 | 14.65 |
+| **Average, 10 sets outside VLSP** |  | **12.25** | <ins>*13.02*</ins> | 13.62 | 14.40 | 14.25 | 14.58 | 18.10 | 18.18 |
 
 \* This set may overlap with the data VietNote was trained on, so this number may not be directly comparable.
 
@@ -59,6 +59,7 @@ Compared models:
 | Column | Model | Decoding |
 |---|---|---|
 | bkai-gipformer (Ours) | this repository | beam 4 |
+| GipFormer 1.5 | [g-group-ai-lab/gipformer1.5-68M-rnnt](https://huggingface.co/g-group-ai-lab/gipformer1.5-68M-rnnt) | beam 4 |
 | hynt 150M | [hynt/ZipFormer-150M-CR-CTC-RNNT-6000h](https://huggingface.co/hynt/ZipFormer-150M-CR-CTC-RNNT-6000h) | beam 4 |
 | hynt 30M | [hynt/Zipformer-30M-RNNT-6000h](https://huggingface.co/hynt/Zipformer-30M-RNNT-6000h) | beam 4 |
 | Eliana 2.0 | [nhathoangdev/Eliana-ASR-2.0-vi](https://huggingface.co/nhathoangdev/Eliana-ASR-2.0-vi) | CTC greedy, the authors' default |
