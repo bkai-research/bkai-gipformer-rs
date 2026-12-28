@@ -41,7 +41,7 @@ The [model card](https://huggingface.co/bkai-foundation-models/bkai-gipformer-rs
 
 ## Accuracy after quantization
 
-WER (%) on full test sets. "NPU" was measured with the 3, 5 and 10 s windows, before the 6.6 s window was added.
+WER (%) on full test sets.
 
 | Test set | Utterances | fp32 | int8 (CPU) | NPU |
 |---|---|---|---|---|
