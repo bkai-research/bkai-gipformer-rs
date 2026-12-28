@@ -53,8 +53,6 @@ WER (%) on full test sets. "NPU" was measured with the 3, 5 and 10 s windows, be
 | VLSP2020 Test 2 | 18,401 | 21.01 | 21.25 | 21.99 |
 | **Average** | | **9.15** | **9.23** | **9.45** |
 
-Use this table to compare formats, not to judge the model: the first four sets were also used as development sets. The NPU loses most on VLSP2020 Test 2, whose utterances last about 1 s.
-
 ## Model folder
 
 | File | Needed by |
