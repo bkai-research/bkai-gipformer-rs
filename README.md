@@ -83,6 +83,17 @@ WER (%) on full test sets.
 | VLSP2020 Test 2 | 18,401 | 21.01 | 21.25 | 21.99 |
 | **Average** | | **9.15** | **9.23** | **9.45** |
 
+## Training
+
+The model is fine-tuned from a pretrained Vietnamese Zipformer (see [NOTICE](NOTICE)) in two stages.
+
+1. **Supervised fine-tuning.** The data mixes human-labelled, pseudo-labelled and synthetic speech. The objective combines the pruned transducer loss with an auxiliary CTC loss. SpecAugment and speed perturbation make the model more robust to fast speech, and an exponential moving average of the weights is kept for evaluation.
+2. **Reinforcement learning on word errors.** The model samples several transcripts for each utterance and is rewarded for those closer to the reference. The reward is bounded and penalizes both dropped and inserted words, so the model cannot gain by saying less or more. Only clean labels are used, with emphasis on utterances and words the model finds difficult. A transducer loss on the reference keeps training stable.
+
+The released weights average several checkpoints from this process.
+
+**Pseudo-labels.** Several independent ASR models transcribe the same audio. Their outputs are normalized and compared word by word: segments where the models agree are kept directly, and the remaining disagreements are settled by majority vote or by a language model. Duplicates and suspected hallucinations are removed.
+
 ## Rust implementation
 
 The whole path from WAV to text is written in Rust. Python is only used to export and quantize models.
