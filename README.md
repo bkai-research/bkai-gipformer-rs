@@ -83,6 +83,34 @@ WER (%) on full test sets.
 | VLSP2020 Test 2 | 18,401 | 21.01 | 21.25 | 21.99 |
 | **Average** | | **9.15** | **9.23** | **9.45** |
 
+## Rust implementation
+
+The whole path from WAV to text is written in Rust. Python is only used to export and quantize models.
+
+| Crate | What it does |
+|---|---|
+| `core/` | WAV reading, 80-bin filter-bank features, long-audio cutting, tokens and beam search. Shared by every runtime |
+| `candle/` | Zipformer encoder, decoder and joiner written on Candle, for CPU and NVIDIA GPU. Also the NPU backend and the HTTP server |
+| `ort/` | Runs the ONNX models, fp32 or int8, through ONNX Runtime |
+| `capi/` | The beam search behind a C interface |
+
+**Written for this project**
+
+- **CPU kernels in Rust:** Swoosh activations, softmax, normalization, relative-position scores and depthwise convolution. The compiler vectorizes them for NEON and AVX2; AVX2 is detected at run time.
+- **GPU kernels in CUDA C++**, compiled at build time and called from Rust: masked attention, convolutions, normalization and a batched beam search. fp32 and fp16.
+- **Beam search in Rust** for the CPU and NPU paths.
+- **HTTP server:** one loaded model, a bounded request queue, size limits and WAV validation.
+
+**Libraries used**
+
+| Library | Used for |
+|---|---|
+| [Candle](https://github.com/huggingface/candle) | Tensors, safetensors loading, matrix products, CUDA access |
+| Apple Accelerate (optional) | Matrix products on macOS |
+| [`ort`](https://github.com/pykeio/ort) | Rust bindings to ONNX Runtime, which runs the int8 model and, through QNN, the NPU encoder |
+| `realfft`, `hound` | FFT and WAV reading |
+| `axum`, `tokio` | HTTP server |
+
 ## Model folder
 
 | File | Needed by |
