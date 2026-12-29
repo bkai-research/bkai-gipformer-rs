@@ -10,7 +10,7 @@
 Runs a 70M-parameter Vietnamese Zipformer transducer on CPU, NVIDIA GPU and Qualcomm NPU. Written in Rust, with an HTTP server.
 
 - **NPU:** the encoder runs entirely on the Hexagon NPU of a QCS6490; the CPU only computes features and decodes.
-- **Long audio** is cut at quiet points with context on both sides. The encoder outputs are joined and decoded once, so no text has to be merged.
+- **Long audio** is cut at quiet points. On CPU and GPU, pieces of up to 25 s are transcribed separately and their text is joined. The NPU server cuts with context on both sides, joins the encoder outputs and decodes once.
 - **Voice activity detection** (optional, NPU server) skips silence in long recordings.
 
 Input: 16 kHz WAV. Output: lower-case text without punctuation.
@@ -109,8 +109,8 @@ Build one package at a time (`-p`), because the packages need different ONNX Run
 # CPU. Leave out --features accelerate outside macOS.
 cargo run --release --features accelerate -- run model a.wav b.wav
 
-# NVIDIA GPU
-cargo run --release --features cuda -- gpu model a.wav b.wav
+# NVIDIA GPU. F16=1 selects fp16, as in the speed table; the default is fp32.
+F16=1 cargo run --release --features cuda -- gpu model a.wav b.wav
 
 # ONNX Runtime, fp32 or int8. Needs libonnxruntime 1.28 or newer.
 ORT_DYLIB_PATH=/path/to/libonnxruntime.so cargo run --release -p gipformer-ort -- model-int8 a.wav
