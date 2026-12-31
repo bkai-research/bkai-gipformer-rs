@@ -239,7 +239,7 @@ The weights are on Hugging Face: [bkai-gipformer-rs](https://huggingface.co/bkai
 | `qnn-v68/` | QCS6490 NPU, windows of 3, 5, 6.6 and 10 s | about 325 MB |
 
 ```bash
-hf download bkai-foundation-models/bkai-gipformer-rs --include "safetensors/*" --local-dir weights
+hf download bkai-foundation-models/bkai-gipformer-rs --include "safetensors/*" "config.json" --local-dir weights
 ```
 
 Then use `weights/safetensors` as the model folder below.
